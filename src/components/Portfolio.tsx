@@ -39,7 +39,7 @@ export default function Portfolio() {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        ctx.fillStyle = drops[i] * fontSize > canvas.height - fontSize * 10 ? '#0F0' : '#003300';
+        ctx.fillStyle = drops[i] * fontSize > canvas.height - fontSize * 10 ? '#00FF00' : '#00AA00';
         ctx.fillText(char, x, y);
 
         if (y > canvas.height && Math.random() > 0.975) {
@@ -197,7 +197,7 @@ export default function Portfolio() {
       <canvas
         ref={canvasRef}
         className="absolute inset-0 z-0"
-        style={{ opacity: 0.3 }}
+        style={{ opacity: 0.6 }}
       />
 
       {/* Vignette effect */}
