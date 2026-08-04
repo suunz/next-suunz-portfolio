@@ -161,7 +161,6 @@ export default function Portfolio() {
       '> EXPERTISE SUMMARY:',
       '>   • Native iOS Development: Swift, SwiftUI, UIKit',
       '>   • Cross-Platform: Flutter, Dart',
-      '>   • Published 4+ production apps (iOS & Android)',
       '>   • Fintech & Education domain experience',
       '>   • RESTful APIs, Firebase, Local Storage',
       '>   • Exploring Spring Boot for backend services',
