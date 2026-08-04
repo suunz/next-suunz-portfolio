@@ -166,6 +166,9 @@ export default function Portfolio() {
       '>   • RESTful APIs, Firebase, Local Storage',
       '>   • Exploring Spring Boot for backend services',
       '> ',
+      '> PASSIONS:',
+      '>   • Computers 💻 | Motorcycles 🏍️',
+      '> ',
       '> All systems operational. Portfolio loaded successfully.',
       '> '
     ];
@@ -255,7 +258,7 @@ export default function Portfolio() {
             </div>
           </div>
           <div className="text-[10px] sm:text-xs text-green-400/60 tracking-wider overflow-x-auto whitespace-nowrap">
-            SYSTEM STATUS: ONLINE | NEURAL INTERFACE: ACTIVE | SECURITY: ENCRYPTED
+            SYSTEM STATUS: ONLINE | NEURAL INTERFACE: ACTIVE | SECURITY: ENCRYPTED | CONTACT: tandukar2110@gmail.com
           </div>
         </div>
 
