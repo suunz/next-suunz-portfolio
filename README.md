@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sanjay — Developer Portfolio
 
-## Getting Started
+A terminal-themed personal portfolio for a mobile engineer working in iOS (Swift/SwiftUI) and cross-platform development (Flutter).
 
-First, run the development server:
+The site plays a boot sequence in a retro CRT-style terminal over Matrix-style falling code, then prints a list of published apps with features, tech stack and store links.
+
+## Features
+
+- **Matrix rain background**: animated falling characters drawn on an HTML `<canvas>`. Resizes with the window.
+- **Terminal boot sequence**: portfolio content is printed line by line and scrolls automatically.
+- **CRT effects**: scanlines, flicker, vignette and a noise overlay, done in CSS. Scanlines are lighter on small screens.
+- **Responsive**: works on phones and desktop screens.
+- **Clickable store links**: App Store and Play Store URLs are highlighted in the terminal output.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, Turbopack)
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [anime.js](https://animejs.com) 4, used by the `IPhoneShowcase` component
+- [Geist](https://vercel.com/font) fonts via `next/font`
+
+## Getting started
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/suunz/next-suunz-portfolio.git
+cd next-suunz-portfolio
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | What it does                         |
+| --------------- | ------------------------------------ |
+| `npm run dev`   | Start the dev server                 |
+| `npm run build` | Build for production                 |
+| `npm run start` | Serve the production build           |
+| `npm run lint`  | Run ESLint                           |
 
-## Learn More
+Build output goes to `build/` instead of the default `.next/`. This is set by `distDir` in [next.config.ts](next.config.ts).
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  layout.tsx            Root layout, fonts and page metadata
+  page.tsx              Home page; renders <Portfolio />
+  globals.css           Tailwind and global styles
+src/components/
+  Portfolio.tsx         Terminal portfolio: Matrix rain, CRT effects, boot sequence
+  IPhoneShowcase.tsx    Scroll-animated 3D iPhone mockup (anime.js); not currently rendered
+public/                 Static assets
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Customizing
 
-## Deploy on Vercel
+All portfolio text is in the `bootSequence` array in [src/components/Portfolio.tsx](src/components/Portfolio.tsx). Edit, add or remove lines there to change the projects, skills or intro. To change the speed of the typing effect, edit the interval at the end of that `useEffect`. It is currently 80 ms per line.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Troubleshooting
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**`'next' is not recognized`**: dependencies aren't installed. Run `npm ci`.
+
+**`... .node is not a valid Win32 application`, `Cannot find module '../lightningcss.win32-x64-msvc.node'`, or "Turbopack is not supported on this platform"**: the dependency install didn't finish and some native modules are incomplete. Stop the dev server, then reinstall cleanly:
+
+```bash
+rm -rf node_modules build
+npm ci
+```
+
+## Deployment
+
+The app can be deployed to [Vercel](https://vercel.com/new) or any host that runs Next.js. See the [Next.js deployment docs](https://nextjs.org/docs/app/getting-started/deploying).
+
+## Contact
+
+tandukar2110@gmail.com
